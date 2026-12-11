@@ -1,0 +1,36 @@
+GENERADOR DE INFORMES RMA - Arthur Holm / Albiral
+==================================================
+
+Contenido de la carpeta
+  Iniciar RMA.bat     -> doble clic para abrir el formulario
+  rma_generator.py    -> el programa
+  RMA Template.pdf    -> plantilla original (no borrar ni renombrar)
+  assets\             -> logotipos para el formulario
+  RAPORTS\            -> aquí se guardan los PDF generados (se crea sola)
+
+Requisitos (una sola vez)
+  1. Python 3.9 o superior: https://www.python.org/downloads/
+     Durante la instalación marca "Add python.exe to PATH".
+  2. La primera vez que abras "Iniciar RMA.bat" se instalarán solas
+     las librerías reportlab, pypdf y pillow.
+
+Uso
+  - Rellena los campos directamente sobre el formulario (Tab pasa al siguiente).
+  - "Generar PDF" crea el informe y lo guarda en RAPORTS con el nombre
+    RMA_<número>_<empresa>_SN-<serie>_<fecha_hora>.pdf
+  - "Nuevo / Limpiar" vacía el formulario para el siguiente RMA.
+  - "Abrir RAPORTS" abre la carpeta de informes.
+
+Notas
+  - Si un texto es muy largo, el programa reduce el tamaño de letra para que
+    quepa en su casilla.
+  - La fecha del día se rellena automáticamente en "Date".
+
+Crear un ejecutable para otros ordenadores (sin Python)
+  1. En ESTE ordenador (que sí tiene Python) haz doble clic en "Crear_exe.bat".
+  2. Se crea la carpeta "EXE para distribuir" con "Generador RMA.exe".
+  3. Copia ese .exe al otro ordenador (por ejemplo a una carpeta en el Escritorio)
+     y ábrelo con doble clic. No necesita nada más: la plantilla y los logos
+     van dentro. Los PDF se guardan en la carpeta RAPORTS junto al .exe.
+  - Si algún día cambia la plantilla, basta con poner el nuevo "RMA Template.pdf"
+    junto al .exe: tendrá prioridad sobre la que lleva dentro.

@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root{ color-scheme: light; padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px); }
+  html,body{height:100%}
+  body{margin:0;font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef1f5}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<body>
+<title>ERP Albiral · Producción</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#eef1f5; --surface:#ffffff; --surface-2:#f6f9fc; --ink:#152331; --muted:#5b6b7b;
+    --border:#d9e1ea; --accent:#1466e0; --accent-ink:#ffffff; --accent-soft:rgba(20,102,224,.10);
+    --good:#0f9d63; --good-soft:rgba(15,157,99,.12); --danger:#d23b2c; --danger-soft:rgba(210,59,44,.12);
+    --shadow:0 1px 2px rgba(18,40,60,.06),0 6px 22px rgba(18,40,60,.07);
+    --radius:14px;
+    color-scheme:light;
+  }
+  :root:not([data-theme="light"]){ @media (prefers-color-scheme:dark){
+    --bg:#0e141b; --surface:#18222d; --surface-2:#131b24; --ink:#e8eef4; --muted:#9db0c2;
+    --border:#28333f; --accent:#4f93ff; --accent-ink:#08111c; --accent-soft:rgba(79,147,255,.16);
+    --good:#2bbd85; --good-soft:rgba(43,189,133,.18); --danger:#f0705f; --danger-soft:rgba(240,112,95,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0e141b; --surface:#18222d; --surface-2:#131b24; --ink:#e8eef4; --muted:#9db0c2;
+    --border:#28333f; --accent:#4f93ff; --accent-ink:#08111c; --accent-soft:rgba(79,147,255,.16);
+    --good:#2bbd85; --good-soft:rgba(43,189,133,.18); --danger:#f0705f; --danger-soft:rgba(240,112,95,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    -webkit-text-size-adjust:100%;}
+  h1,h2,h3,.display{font-family:"Archivo","Inter",system-ui,sans-serif;text-wrap:balance;letter-spacing:-.01em}
+  .mono-num{font-variant-numeric:tabular-nums}
+  button{font-family:inherit}
+  .app{min-height:100%;display:flex;flex-direction:column}
+
+  /* Top bar */
+  header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+    display:flex;align-items:center;gap:12px;
+    padding:10px clamp(12px,3vw,22px);background:var(--surface);
+    border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-family:"Archivo";font-weight:800;font-size:17px;flex:none}
+  .brand .t{min-width:0}
+  .brand .t b{font-family:"Archivo";font-size:15px;display:block;line-height:1.1}
+  .brand .t span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .spacer{flex:1}
+  .who{display:flex;align-items:center;gap:9px;font-size:13px}
+  .who .av{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;font-weight:700;flex:none}
+  .who .nm{line-height:1.15}
+  .who .nm small{display:block;color:var(--muted);font-size:11px;text-transform:capitalize}
+  .ghost{border:1px solid var(--border);background:var(--surface);color:var(--ink);
+    padding:8px 12px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600}
+  .ghost:hover{background:var(--surface-2)}
+
+  /* Nav */
+  nav.modules{display:flex;gap:6px;overflow-x:auto;padding:10px clamp(12px,3vw,22px) 0;
+    background:var(--bg)}
+  nav.modules button{white-space:nowrap;border:1px solid transparent;background:transparent;
+    color:var(--muted);padding:10px 14px;border-radius:11px 11px 0 0;cursor:pointer;font-weight:600;font-size:14px}
+  nav.modules button[aria-current="true"]{background:var(--surface);color:var(--ink);
+    border-color:var(--border);border-bottom-color:var(--surface)}
+
+  main{flex:1;padding:clamp(14px,3vw,26px);max-width:960px;width:100%;margin:0 auto}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow)}
+  .pad{padding:clamp(16px,3vw,24px)}
+  .muted{color:var(--muted)}
+  .eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;color:var(--muted)}
+  label.fld{display:block;margin:0 0 14px}
+  label.fld span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input,select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:11px;
+    background:var(--surface-2);color:var(--ink);font-size:16px;font-family:inherit}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;
+    padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%}
+  .btn:hover{filter:brightness(1.05)}
+  .btn.sm{width:auto;padding:10px 15px;font-size:14px}
+  .btn.line{background:var(--surface);color:var(--ink);border:1px solid var(--border)}
+  .btn.danger{background:var(--danger)}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .grow{flex:1;min-width:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+    font-size:12px;font-weight:700}
+  .pill.curs{background:var(--good-soft);color:var(--good)}
+  .pill.pend{background:var(--accent-soft);color:var(--accent)}
+  .pill.apar{background:var(--danger-soft);color:var(--danger)}
+  .pill.tanc{background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+  .banner{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);
+    border:1px solid var(--border);border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:16px}
+
+  /* Login */
+  .login-wrap{min-height:100%;display:grid;place-items:center;padding:22px}
+  .login{width:100%;max-width:400px}
+  .login .top{padding:26px 26px 6px;text-align:center}
+  .login .logo{width:52px;height:52px;font-size:26px;border-radius:14px;margin:0 auto 12px}
+  .login h1{font-size:24px;margin:.2em 0 .1em}
+  .demo{font-size:12px;background:var(--surface-2);border:1px dashed var(--border);border-radius:10px;
+    padding:10px 12px;margin-top:6px;color:var(--muted)}
+  .demo b{color:var(--ink)}
+  .err{color:var(--danger);font-size:13px;font-weight:600;min-height:18px;margin-top:2px}
+
+  /* OF + timer */
+  .oftitle{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .oftitle h2{font-size:22px;margin:0}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;margin-top:10px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;font-weight:600}
+  .parts{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+  .parts li{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface-2);
+    border:1px solid var(--border);border-radius:11px;font-weight:600}
+  .parts li .n{width:26px;height:26px;border-radius:8px;background:var(--surface);border:1px solid var(--border);
+    display:grid;place-items:center;font-size:13px;color:var(--muted);flex:none}
+  .timerbox{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+    padding:24px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface-2)}
+  .timerbox.on{background:var(--good-soft);border-color:var(--good)}
+  .clock{font-family:"Archivo";font-size:52px;font-weight:800;line-height:1}
+  .state{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .timerbox.on .state{color:var(--good)}
+  .bigbtn{width:100%;max-width:340px;padding:20px;font-size:19px;border-radius:14px;border:none;cursor:pointer;
+    font-weight:800;color:#fff;background:var(--good)}
+  .bigbtn.stop{background:var(--danger)}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--good);display:inline-block}
+  @media (prefers-reduced-motion:no-preference){ .timerbox.on .dot{animation:pulse 1.2s ease-in-out infinite} }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--border)}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .tablewrap{overflow-x:auto}
+  .acbox{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--surface);
+    border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);max-height:340px;overflow:auto}
+  .acitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:transparent;
+    padding:12px 14px;cursor:pointer;border-bottom:1px solid var(--border);font-family:inherit;color:var(--ink)}
+  .acitem:last-child{border-bottom:none}
+  .acitem:hover,.acitem:focus{background:var(--surface-2);outline:none}
+  .acitem .acc{font-weight:700;font-family:"Archivo",sans-serif;white-space:nowrap}
+  .acitem .acd{color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .empty{padding:26px;text-align:center;color:var(--muted)}
+  .chip-x{margin-left:auto;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1}
+  h2.sec{font-size:18px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .stack{display:flex;flex-direction:column;gap:16px}
+  .soon{padding:40px 20px;text-align:center;color:var(--muted)}
+  .soon .big{font-size:40px;margin-bottom:8px}
+</style>
+
+<div id="root" class="app"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js" defer></script>
+<script>
+"use strict";
+/* ================= ERP Albiral — Módulo Producción (prototipo) =================
+   App web para tableta Android y ordenador. Login de operario, búsqueda de OF,
+   partes de la OF (definidas por Oficina Técnica / Administración) y cronómetro
+   de producción. Datos compartidos mediante la capacidad db del artifact, con
+   copia local (localStorage) para que funcione siempre en la demostración.
+   NOTA: la autenticación es de prototipo (PIN con hash SHA-256). En la versión
+   de producción irá contra un servidor real. */
+
+const LS_KEY = "erp_albiral_v1";
+const ROLES = {
+  administracio:{label:"Administración", mods:["produccio","qualitat","tecnica","admin"]},
+  oficina_tecnica:{label:"Oficina técnica", mods:["produccio","tecnica","qualitat"]},
+  qualitat:{label:"Calidad", mods:["produccio","qualitat"]},
+  operari:{label:"Operario", mods:["produccio"]}
+};
+const MOD_LABEL = {produccio:"Producción", qualitat:"Calidad", tecnica:"Oficina técnica", admin:"Administración"};
+
+const SEED = {
+  usuarios:[
+    {usuario:"admin",    nombre:"Jordi (Admin)", rol:"administracio",   activo:true, hash:"f8e68e8d44bfb5314974a97f787d017ff6ac9d0046083f28665fcf96f0cef80c"},
+    {usuario:"tecnic1",  nombre:"Laia Tècnica",  rol:"oficina_tecnica", activo:true, hash:"a631b59e8aec0af24fd0302fef3e58e046dfbb64c58d7a0963d1dce4f6678064"},
+    {usuario:"qualitat1",nombre:"Pau Qualitat",  rol:"qualitat",        activo:true, hash:"9712ee5b552283d2e5556f9a966a0e1522a787bc71099358326b72dfddcd1c6c"},
+    {usuario:"operari1", nombre:"Marc Operari",  rol:"operari",         activo:true, hash:"2576e9dd1e430ddfa8fff2461f7acb847a0257ae31248555d9dbf5c0eb306bb9"}
+  ],
+  ofs:[
+    {id:"of-2026-1-359", codigo:"2026/1/359", articulo:"1461C0000.01", descripcion:"AH17DB2 v3.0 B", cantidad:2, estado:"En Curs",
+     partes:["Preparación de materiales","Montaje de pantalla","Conexionado electrónico","Test funcional","Embalaje"]},
+    {id:"of-2026-12-73", codigo:"2026/12/73", articulo:"C012PSU016", descripcion:"SUB. FUE. 12V 6A FSP075-DIBAN2", cantidad:160, estado:"Pendent",
+     partes:["Preparación","Ensamblaje de fuente","Verificación de tensión","Etiquetado"]},
+    {id:"of-2026-1-305", codigo:"2026/1/305", articulo:"1401C1010", descripcion:"KIT pantalla 17DB3 4K TS", cantidad:2, estado:"Aparcada",
+     partes:["Preparación de kit","Montaje mecánico","Ajuste TS","Control final"]}
+  ],
+  tiempos:[]
+};
+
+// ---------- estado y almacenamiento ----------
+let DB=null, USER=null, canWrite=false, writeFailed=false;
+const data = {usuarios:[], ofs:[], tiempos:[]};
+const app = {user:null, module:"produccio", of:null, adminTab:"usuarios"};
+const timer = {running:false, ofId:null, ofCodigo:"", startMs:0, tick:null};
+
+async function sha256(txt){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function loadLocal(){
+  try{ const raw=localStorage.getItem(LS_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return null;
+}
+function saveLocal(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(data)); }catch(e){}
+}
+function setData(src){ data.usuarios=src.usuarios||[]; data.ofs=src.ofs||[]; data.tiempos=src.tiempos||[]; }
+
+async function initData(){
+  try{ DB = await claude.use("db"); }catch(e){ DB=null; }
+  try{ USER = await claude.use("user"); if(USER){ const c=await USER.can("data.write"); canWrite = c===true; } }catch(e){ USER=null; }
+
+  // 1) intentar leer de db
+  if(DB){
+    try{
+      const [us,of,ti]=await Promise.all([
+        DB.collection("usuarios").get(),
+        DB.collection("ofs").get(),
+        DB.collection("tiempos").get()
+      ]);
+      if(us.size>0 || of.size>0){
+        data.usuarios = us.docs.map(d=>d.data());
+        data.ofs = of.docs.map(d=>d.data());
+        data.tiempos = ti.docs.map(d=>d.data());
+        saveLocal();
+        return;
+      }
+    }catch(e){ /* seguimos con local/seed */ }
+  }
+  // 2) local
+  const local = loadLocal();
+  if(local && local.usuarios && local.usuarios.length){ setData(local); return; }
+  // 3) seed
+  setData(JSON.parse(JSON.stringify(SEED)));
+  saveLocal();
+  // intentar sembrar db si se puede
+  if(DB){ try{
+    for(const u of data.usuarios) await DB.doc("usuarios/"+u.usuario).set(u);
+    for(const o of data.ofs) await DB.doc("ofs/"+o.id).set(o);
+  }catch(e){ writeFailed=true; } }
+}
+
+async function persistDoc(coll, id, body){
+  saveLocal();
+  if(DB && !writeFailed){
+    try{ await DB.doc(coll+"/"+id).set(body); return true; }
+    catch(e){ writeFailed=true; return false; }
+  }
+  return false;
+}
+async function removeDoc(coll, id){
+  saveLocal();
+  if(DB && !writeFailed){ try{ await DB.doc(coll+"/"+id).delete(); }catch(e){ writeFailed=true; } }
+}
+
+// ---------- utilidades ----------
+const $ = sel => document.querySelector(sel);
+const el = (t, attrs={}, kids=[]) => {
+  const n=document.createElement(t);
+  for(const k in attrs){ if(k==="class")n.className=attrs[k]; else if(k==="html")n.innerHTML=attrs[k]; else n.setAttribute(k,attrs[k]); }
+  (Array.isArray(kids)?kids:[kids]).forEach(c=>{ if(c==null)return; n.appendChild(typeof c==="string"?document.createTextNode(c):c); });
+  return n;
+};
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fmtHMS(sec){ sec=Math.max(0,Math.floor(sec)); const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+function estadoPill(e){ const m={"En Curs":"curs","Pendent":"pend","Aparcada":"apar","Tancada":"tanc"}; return m[e]||"pend"; }
+function normal(s){ return String(s||"").toLowerCase().replace(/[\s\/\-_.]/g,""); }
+function initials(n){ return String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
+
+// ---------- render raíz ----------
+function render(){
+  const root=$("#root");
+  root.innerHTML="";
+  if(!app.user){ root.appendChild(renderLogin()); return; }
+  root.appendChild(renderHeader());
+  root.appendChild(renderNav());
+  const main=el("main");
+  if(writeFailed || (!canWrite && DB)){
+    main.appendChild(el("div",{class:"banner"},[
+      el("span",{html:'<i class="fa-solid fa-circle-info"></i>'}),
+      el("span",{},"Modo demostración: los cambios se guardan en este dispositivo. Para compartirlos entre tableta y ordenador, abre la app con permiso de edición.")
+    ]));
+  }
+  if(app.module==="produccio") main.appendChild(renderProduccion());
+  else if(app.module==="admin") main.appendChild(renderAdmin());
+  else if(app.module==="tecnica") main.appendChild(renderTecnica());
+  else main.appendChild(renderSoon(MOD_LABEL[app.module]));
+  root.appendChild(main);
+}
+
+function renderLogin(){
+  const wrap=el("div",{class:"login-wrap"});
+  const card=el("div",{class:"card login"});
+  card.appendChild(el("div",{class:"top"},[
+    el("div",{class:"logo"},"A"),
+    el("h1",{},"ERP Albiral"),
+    el("div",{class:"muted"},"Módulo de Producción")
+  ]));
+  const body=el("div",{class:"pad"});
+  const uName=el("input",{type:"text",id:"lu",autocomplete:"username",placeholder:"usuario"});
+  const uPin=el("input",{type:"password",id:"lp",inputmode:"numeric",autocomplete:"current-password",placeholder:"contraseña"});
+  const err=el("div",{class:"err"});
+  const btn=el("button",{class:"btn"},"Entrar");
+  const doLogin=async()=>{
+    err.textContent="";
+    const u=uName.value.trim().toLowerCase(), p=uPin.value;
+    if(!u||!p){ err.textContent="Introduce usuario y contraseña."; return; }
+    const usr=data.usuarios.find(x=>x.usuario.toLowerCase()===u);
+    const h=await sha256(u+":"+p);
+    if(!usr || usr.hash!==h){ err.textContent="Usuario o contraseña incorrectos."; return; }
+    if(usr.activo===false){ err.textContent="Este usuario está desactivado."; return; }
+    app.user=usr; app.module=(ROLES[usr.rol]?.mods||["produccio"])[0]; render();
+  };
+  btn.addEventListener("click",doLogin);
+  uPin.addEventListener("keydown",e=>{ if(e.key==="Enter")doLogin(); });
+  body.append(
+    el("label",{class:"fld"},[el("span",{},"Usuario"),uName]),
+    el("label",{class:"fld"},[el("span",{},"Contraseña"),uPin]),
+    err, btn,
+    el("div",{class:"demo",html:'Demo — <b>admin</b>/1234 · <b>operari1</b>/1111 · <b>tecnic1</b>/2222 · <b>qualitat1</b>/3333'})
+  );
+  card.appendChild(body);
+  wrap.appendChild(card);
+  return wrap;
+}
+
+function renderHeader(){
+  const h=el("header",{class:"bar"});
+  h.append(
+    el("div",{class:"brand"},[
+      el("div",{class:"logo"},"A"),
+      el("div",{class:"t"},[el("b",{},"ERP Albiral"),el("span",{},MOD_LABEL[app.module]||"")])
+    ]),
+    el("div",{class:"spacer"}),
+    el("div",{class:"who"},[
+      el("div",{class:"av"},initials(app.user.nombre)),
+      el("div",{class:"nm"},[document.createTextNode(app.user.nombre),el("small",{},ROLES[app.user.rol]?.label||app.user.rol)])
+    ]),
+    (()=>{ const b=el("button",{class:"ghost"},"Salir"); b.addEventListener("click",logout); return b; })()
+  );
+  return h;
+}
+function logout(){ if(timer.running) stopTimer(true); app.user=null; app.of=null; render(); }
+
+function renderNav(){
+  const nav=el("nav",{class:"modules"});
+  const mods=ROLES[app.user.rol]?.mods||["produccio"];
+  mods.forEach(m=>{
+    const b=el("button",{},MOD_LABEL[m]);
+    if(m===app.module) b.setAttribute("aria-current","true");
+    b.addEventListener("click",()=>{ app.module=m; render(); });
+    nav.appendChild(b);
+  });
+  return nav;
+}
+
+// ---------- Producción ----------
+function renderProduccion(){
+  const stack=el("div",{class:"stack"});
+  // buscador
+  const search=el("div",{class:"card pad"});
+  search.appendChild(el("div",{class:"eyebrow"},"Orden de fabricación"));
+  search.appendChild(el("h2",{class:"sec",style:"margin-top:6px"},"Escribe el nº de OF a fabricar"));
+  const inp=el("input",{type:"text",id:"ofsearch",autocomplete:"off",placeholder:"p. ej. 2026/1/359 o 359",value:app.of?app.of.codigo:""});
+  const drop=el("div",{class:"acbox",hidden:"hidden"});
+  const btn=el("button",{class:"btn sm"},[el("span",{html:'<i class="fa-solid fa-magnifying-glass"></i>'}),document.createTextNode(" Buscar OF")]);
+  const msg=el("div",{class:"err"});
+  const pick=(of)=>{
+    if(timer.running && timer.ofId!==of.id){ msg.textContent="Detén la producción en curso antes de cambiar de OF."; return; }
+    app.of=of; render();
+  };
+  const suggest=()=>{
+    const q=normal(inp.value); drop.innerHTML="";
+    if(!q){ drop.hidden=true; return; }
+    const matches=data.ofs.filter(o=>o.estado!=="Tancada" && normal(o.codigo).includes(q)).slice(0,8);
+    if(!matches.length){ drop.hidden=true; return; }
+    matches.forEach(o=>{
+      const it=el("button",{class:"acitem",type:"button"},[
+        el("span",{class:"acc"},o.codigo),
+        el("span",{class:"acd"},o.descripcion||o.articulo||""),
+        el("span",{class:"pill "+estadoPill(o.estado)},o.estado)
+      ]);
+      it.addEventListener("click",()=>pick(o));
+      drop.appendChild(it);
+    });
+    drop.hidden=false;
+  };
+  const find=()=>{
+    const q=normal(inp.value); msg.textContent="";
+    if(!q){ msg.textContent="Escribe un número de OF."; return; }
+    const of=data.ofs.find(o=>normal(o.codigo)===q) || data.ofs.find(o=>normal(o.codigo).includes(q)) || data.ofs.find(o=>normal(o.id).includes(q));
+    if(!of){ msg.textContent="No se ha encontrado ninguna OF con ese número."; app.of=null; render(); return; }
+    pick(of);
+  };
+  btn.addEventListener("click",find);
+  inp.addEventListener("input",suggest);
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const first=drop.querySelector(".acitem"); if(!drop.hidden && first) first.click(); else find(); } });
+  const field=el("div",{class:"grow",style:"position:relative"},[inp,drop]);
+  search.appendChild(el("div",{class:"row",style:"margin-top:12px;align-items:flex-end"},[ field, btn ]));
+  search.appendChild(msg);
+  stack.appendChild(search);
+
+  if(app.of) stack.appendChild(renderOFcard(app.of));
+  return stack;
+}
+
+function renderOFcard(of){
+  const c=el("div",{class:"card pad"});
+  c.appendChild(el("div",{class:"oftitle"},[
+    el("h2",{},"OF "+of.codigo),
+    el("span",{class:"pill "+estadoPill(of.estado)},of.estado)
+  ]));
+  const kv=el("dl",{class:"kv"});
+  kv.innerHTML='<dt>Artículo</dt><dd>'+esc(of.articulo)+'</dd>'+
+    '<dt>Descripción</dt><dd>'+esc(of.descripcion)+'</dd>'+
+    '<dt>Cantidad</dt><dd class="mono-num">'+esc(of.cantidad)+'</dd>';
+  c.appendChild(kv);
+
+  c.appendChild(el("h3",{class:"eyebrow",style:"margin:20px 0 0"},"Partes de la OF"));
+  const parts=el("ul",{class:"parts"});
+  (of.partes||[]).forEach((p,i)=> parts.appendChild(el("li",{},[el("span",{class:"n"},String(i+1)),document.createTextNode(p)])));
+  if(!of.partes||!of.partes.length) parts.appendChild(el("li",{class:"muted"},"Sin partes definidas todavía (las define Oficina técnica)."));
+  c.appendChild(parts);
+
+  // cronómetro
+  c.appendChild(renderTimer(of));
+
+  // tiempos registrados de esta OF
+  const logs=data.tiempos.filter(t=>t.ofId===of.id).sort((a,b)=>(b.inicio||"").localeCompare(a.inicio||""));
+  const total=logs.reduce((s,t)=>s+(t.segundos||0),0);
+  const box=el("div",{style:"margin-top:22px"});
+  box.appendChild(el("div",{class:"row",style:"justify-content:space-between;align-items:baseline"},[
+    el("h3",{class:"sec"},"Tiempos registrados"),
+    el("div",{class:"muted mono-num"},"Total: "+fmtHMS(total))
+  ]));
+  if(!logs.length){ box.appendChild(el("div",{class:"empty"},"Aún no hay tiempos para esta OF.")); }
+  else{
+    const w=el("div",{class:"tablewrap"});
+    const rows=logs.slice(0,12).map(t=>'<tr><td>'+esc((t.fecha||"")+" "+(t.horaIni||""))+'</td><td>'+esc(t.operarioNombre||"")+'</td><td class="mono-num">'+fmtHMS(t.segundos||0)+'</td></tr>').join("");
+    w.innerHTML='<table><thead><tr><th>Inicio</th><th>Operario</th><th>Tiempo</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    box.appendChild(w);
+  }
+  c.appendChild(box);
+  return c;
+}
+
+function renderTimer(of){
+  const on = timer.running && timer.ofId===of.id;
+  const box=el("div",{class:"timerbox"+(on?" on":""),style:"margin-top:20px"});
+  box.appendChild(el("div",{class:"state"},[ on?el("span",{class:"dot"}):null, document.createTextNode(on?" En producción":"Detenido") ]));
+  const clock=el("div",{class:"clock mono-num",id:"clock"}, on?fmtHMS((Date.now()-timer.startMs)/1000):"00:00:00");
+  box.appendChild(clock);
+  const btn=el("button",{class:"bigbtn"+(on?" stop":"")}, on?"■  Parar producción":"▶  Inicio producción");
+  btn.addEventListener("click",()=>{ if(on) stopTimer(); else startTimer(of); });
+  box.appendChild(btn);
+  if(on) box.appendChild(el("div",{class:"muted",style:"font-size:12px"},"Inicio: "+timer.startHora));
+  return box;
+}
+
+function startTimer(of){
+  if(timer.running) return;
+  const now=new Date();
+  timer.running=true; timer.ofId=of.id; timer.ofCodigo=of.codigo; timer.startMs=Date.now();
+  timer.startHora=now.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+  timer.startFecha=now.toLocaleDateString("es-ES");
+  timer.tick=setInterval(()=>{ const c=$("#clock"); if(c)c.textContent=fmtHMS((Date.now()-timer.startMs)/1000); },1000);
+  render();
+}
+async function stopTimer(silent){
+  if(!timer.running) return;
+  clearInterval(timer.tick);
+  const secs=Math.round((Date.now()-timer.startMs)/1000);
+  const rec={ id:"t-"+Date.now(), ofId:timer.ofId, ofCodigo:timer.ofCodigo,
+    operario:app.user.usuario, operarioNombre:app.user.nombre,
+    inicio:new Date(timer.startMs).toISOString(), fin:new Date().toISOString(),
+    segundos:secs, fecha:timer.startFecha, horaIni:timer.startHora };
+  data.tiempos.push(rec);
+  const wasOf=timer.ofId;
+  timer.running=false; timer.ofId=null; timer.tick=null;
+  await persistDoc("tiempos", rec.id, rec);
+  if(!silent){ render(); }
+}
+
+// ---------- Oficina técnica: OFs y partes ----------
+function renderTecnica(){
+  const stack=el("div",{class:"stack"});
+  const head=el("div",{class:"card pad"});
+  head.appendChild(el("h2",{class:"sec"},"Órdenes de fabricación y sus partes"));
+  head.appendChild(el("p",{class:"sub"},"Oficina técnica y Administración definen las partes que verá el operario en cada OF."));
+  // alta rápida de OF
+  const f=el("div",{class:"row"});
+  const cod=el("input",{placeholder:"Nº OF (2026/1/400)"});
+  const art=el("input",{placeholder:"Artículo"});
+  const des=el("input",{placeholder:"Descripción"});
+  const add=el("button",{class:"btn sm"},"Añadir OF");
+  add.addEventListener("click",async()=>{
+    if(!cod.value.trim()) return;
+    const of={ id:"of-"+normal(cod.value)+"-"+Date.now().toString(36), codigo:cod.value.trim(),
+      articulo:art.value.trim(), descripcion:des.value.trim(), cantidad:0, estado:"Pendent", partes:[] };
+    data.ofs.push(of); await persistDoc("ofs",of.id,of); render();
+  });
+  head.appendChild(el("div",{class:"row",style:"margin-top:12px"},[
+    el("div",{class:"grow"},cod),el("div",{class:"grow"},art),el("div",{class:"grow"},des),add
+  ]));
+  stack.appendChild(head);
+
+  data.ofs.forEach(of=>{
+    const c=el("div",{class:"card pad"});
+    c.appendChild(el("div",{class:"oftitle"},[
+      el("h3",{class:"sec"},"OF "+of.codigo+" · "+esc(of.descripcion||of.articulo||"")),
+      el("span",{class:"pill "+estadoPill(of.estado)},of.estado)
+    ]));
+    const ul=el("ul",{class:"parts"});
+    (of.partes||[]).forEach((p,i)=>{
+      const x=el("button",{class:"chip-x",title:"Eliminar"},"×");
+      x.addEventListener("click",async()=>{ of.partes.splice(i,1); await persistDoc("ofs",of.id,of); render(); });
+      ul.appendChild(el("li",{},[el("span",{class:"n"},String(i+1)),document.createTextNode(p),x]));
+    });
+    c.appendChild(ul);
+    const ip=el("input",{placeholder:"Nueva parte…"});
+    const b=el("button",{class:"btn sm"},"Añadir parte");
+    const addP=async()=>{ const v=ip.value.trim(); if(!v)return; of.partes=of.partes||[]; of.partes.push(v); ip.value=""; await persistDoc("ofs",of.id,of); render(); };
+    b.addEventListener("click",addP);
+    ip.addEventListener("keydown",e=>{ if(e.key==="Enter")addP(); });
+    c.appendChild(el("div",{class:"row",style:"margin-top:12px"},[el("div",{class:"grow"},ip),b]));
+    stack.appendChild(c);
+  });
+  return stack;
+}
+
+// ---------- Administración: usuarios ----------
+function renderAdmin(){
+  const stack=el("div",{class:"stack"});
+  const head=el("div",{class:"card pad"});
+  head.appendChild(el("h2",{class:"sec"},"Usuarios"));
+  head.appendChild(el("p",{class:"sub"},"Crea y gestiona los usuarios que pueden entrar en la aplicación."));
+  const nom=el("input",{placeholder:"Nombre y apellidos"});
+  const usr=el("input",{placeholder:"usuario"});
+  const pin=el("input",{placeholder:"contraseña",type:"text"});
+  const rol=el("select");
+  Object.keys(ROLES).forEach(r=> rol.appendChild(el("option",{value:r},ROLES[r].label)));
+  rol.value="operari";
+  const add=el("button",{class:"btn sm"},"Crear usuario");
+  const err=el("div",{class:"err"});
+  add.addEventListener("click",async()=>{
+    err.textContent="";
+    const u=usr.value.trim().toLowerCase();
+    if(!nom.value.trim()||!u||!pin.value){ err.textContent="Rellena nombre, usuario y contraseña."; return; }
+    if(data.usuarios.some(x=>x.usuario.toLowerCase()===u)){ err.textContent="Ese usuario ya existe."; return; }
+    const nu={ usuario:u, nombre:nom.value.trim(), rol:rol.value, activo:true, hash:await sha256(u+":"+pin.value) };
+    data.usuarios.push(nu); await persistDoc("usuarios",nu.usuario,nu);
+    nom.value="";usr.value="";pin.value=""; render();
+  });
+  head.append(
+    el("div",{class:"row",style:"margin-top:12px"},[el("div",{class:"grow"},nom),el("div",{class:"grow"},usr)]),
+    el("div",{class:"row",style:"margin-top:10px"},[el("div",{class:"grow"},pin),el("div",{class:"grow"},rol),add]),
+    err
+  );
+  stack.appendChild(head);
+
+  const list=el("div",{class:"card pad"});
+  const w=el("div",{class:"tablewrap"});
+  const table=el("table");
+  table.innerHTML='<thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th></th></tr></thead>';
+  const tb=el("tbody");
+  data.usuarios.forEach(u=>{
+    const tr=el("tr");
+    tr.innerHTML='<td>'+esc(u.nombre)+'</td><td class="mono-num">'+esc(u.usuario)+'</td><td>'+esc(ROLES[u.rol]?.label||u.rol)+'</td>'+
+      '<td>'+(u.activo===false?'<span class="pill apar">Inactivo</span>':'<span class="pill curs">Activo</span>')+'</td>';
+    const td=el("td");
+    const t=el("button",{class:"ghost"}, u.activo===false?"Activar":"Desactivar");
+    t.addEventListener("click",async()=>{ u.activo=!(u.activo!==false); await persistDoc("usuarios",u.usuario,u); render(); });
+    if(u.usuario!=="admin") td.appendChild(t);
+    tr.appendChild(td);
+    tb.appendChild(tr);
+  });
+  table.appendChild(tb); w.appendChild(table); list.appendChild(w);
+  stack.appendChild(list);
+  return stack;
+}
+
+function renderSoon(name){
+  const c=el("div",{class:"card pad soon"});
+  c.appendChild(el("div",{class:"big",html:'<i class="fa-regular fa-clipboard-check"></i>'}));
+  c.appendChild(el("h2",{class:"sec"},"Módulo de "+name));
+  c.appendChild(el("p",{class:"muted"},"Próximamente. De momento hemos empezado por Producción."));
+  return c;
+}
+
+// ---------- arranque ----------
+(async()=>{
+  const local=loadLocal();
+  if(local && local.usuarios && local.usuarios.length) setData(local);
+  else setData(JSON.parse(JSON.stringify(SEED)));
+  render();                 // pinta ya (login) con datos locales/seed
+  await initData();         // sincroniza con db si está disponible
+  if(!app.user) render();   // refresca login con datos definitivos
+})();
+</script>
+
+</body>
+</html>

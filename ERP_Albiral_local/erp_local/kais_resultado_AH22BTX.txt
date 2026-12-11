@@ -1,0 +1,28 @@
+Buscando OF de 2018 con descripcion que contiene 'AH22BTX'...
+OF encontradas: 8
+
+OF 2018/1/257 | articulo 0795C0002.00 | AH22BTX16GA v2.1 USB | estado Tancada | cant 13.000
+  n de serie (13): 500930, 500931, 500932, 500933, 500934, 500935, 500936, 500937, 500938, 500939, 500940, 500941, 500942
+
+OF 2018/1/455 | articulo 0795C0002.01 | AH22BTX16GA v2.2 USB | estado Tancada | cant 18.000
+  n de serie (18): 501127, 501128, 501129, 501130, 501131, 501132, 501133, 501134, 501135, 501136, 501137, 501138, 501139, 501140, 501141, 501142, 501143, 501144
+
+OF 2018/1/475 | articulo 0795C0002.01 | AH22BTX16GA v2.2 USB | estado Tancada | cant 4.000
+  n de serie (4): 501162, 501163, 501164, 501165
+
+OF 2018/1/563 | articulo 0795C0002.01 | AH22BTX16GA v2.2 USB | estado Tancada | cant 1.000
+  n de serie (1): 501233
+
+OF 2018/1/49 | articulo 0795C0000.00 | AH22BTX16GA v2.0 USB | estado Tancada | cant 2.000
+  n de serie (2): 500636, 500637
+
+OF 2018/1/751 | articulo 0795C0003.00 | AH22BTX16GA v2.1 CAB | estado Tancada | cant 1.000
+  n de serie (1): 501328
+
+OF 2018/1/720 | articulo 0795C0002.01 | AH22BTX16GA v2.2 | estado Tancada | cant 2.000
+  n de serie (2): 501330, 501331
+
+OF 2018/1/838 | articulo 0795C0002.01 | AH22BTX16GA v2.2 | estado Tancada | cant 5.000
+  n de serie (5): 501368, 501369, 501370, 501371, 501372
+
+== FIN OK ==

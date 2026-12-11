@@ -1,0 +1,165 @@
+﻿=== IMPRESORAS ===
+
+
+Name          : OneNote for Windows 10
+DriverName    : Microsoft Software Printer Driver
+PortName      : Microsoft.Office.OneNote_16001.14326.22594.0_x64__8wekyb3d8bbwe_microsoft.onenoteim_S-1-5-21-3514225087
+                -1227056425-1914258744-1001
+PrinterStatus : Normal
+Shared        : False
+Type          : Local
+
+Name          : Ricoh IM C3000 PCL6 V4 Driver for Universal Print
+DriverName    : PCL6 V4 Driver for Universal Print
+PortName      : IP_192.168.0.214
+PrinterStatus : Normal
+Shared        : False
+Type          : Local
+
+Name          : OneNote (Desktop)
+DriverName    : Send to Microsoft OneNote 16 Driver
+PortName      : nul:
+PrinterStatus : Normal
+Shared        : False
+Type          : Local
+
+Name          : Microsoft Print to PDF
+DriverName    : Microsoft Print To PDF
+PortName      : PORTPROMPT:
+PrinterStatus : Normal
+Shared        : False
+Type          : Local
+
+Name          : Lexmark MS610
+DriverName    : Lexmark MS610 Series XPS v4
+PortName      : 192.168.0.211
+PrinterStatus : Offline
+Shared        : False
+Type          : Local
+
+Name          : HPDADAB9 (HP Designjet T120)
+DriverName    : HP DesignJet T120
+PortName      : WSD-fa8c9efc-01e8-42b3-a525-88bb962845ff
+PrinterStatus : Offline
+Shared        : False
+Type          : Local
+
+Name          : Fax
+DriverName    : Microsoft Shared Fax Driver
+PortName      : SHRFAX:
+PrinterStatus : Normal
+Shared        : False
+Type          : Local
+
+Name          : ETIQUETES-PLATA
+DriverName    : Zebra ZD230 (203 dpi) - ZPL
+PortName      : LAN_220
+PrinterStatus : Normal
+Shared        : False
+Type          : Local
+
+Name          : ETIQUETES-BLANQUES
+DriverName    : Zebra ZD230 (203 dpi) - ZPL
+PortName      : LAN_221
+PrinterStatus : Normal
+Shared        : False
+Type          : Local
+
+Name          : AnyDesk Printer
+DriverName    : AnyDesk v4 Printer Driver
+PortName      : AD_Port
+PrinterStatus : Normal
+Shared        : False
+Type          : Local
+
+Name          : Adobe PDF
+DriverName    : Adobe PDF Converter
+PortName      : Documents\*.pdf
+PrinterStatus : Normal
+Shared        : False
+Type          : Local
+
+
+
+
+=== DRIVERS ===
+
+Name                                                    MajorVersion Manufacturer
+----                                                    ------------ ------------
+Send to Microsoft OneNote 16 Driver                                4 Microsoft   
+PCL6 V4 Driver for Universal Print                                 4 RICOH       
+Microsoft XPS Document Writer v4                                   4 Microsoft   
+Microsoft Software Printer Driver                                  4 Microsoft   
+Microsoft Print To PDF                                             4 Microsoft   
+Microsoft MS-XPS Class Driver 2                                    4 Microsoft   
+Lexmark MS610 Series XPS v4                                        4 Lexmark     
+AnyDesk v4 Printer Driver                                          4 AnyDesk     
+Zebra ZD420 (203 dpi) - ZPL                                        3 Zebra       
+Zebra ZD230 (203 dpi) - ZPL                                        3 Zebra       
+Microsoft Shared Fax Driver                                        3 Microsoft   
+Microsoft enhanced Point and Print compatibility driver            3 Microsoft   
+HP DesignJet T120                                                  3 HP          
+Adobe PDF Converter                                                3 Adobe       
+Microsoft enhanced Point and Print compatibility driver            3 Microsoft   
+
+
+
+=== PUERTOS ===
+
+Name                                                                                                                               PrinterHostAddress PortNumber Description                   
+----                                                                                                                               ------------------ ---------- -----------                   
+AD_Port                                                                                                                                                          Puerto local                  
+COM1:                                                                                                                                                            Puerto local                  
+COM2:                                                                                                                                                            Puerto local                  
+COM3:                                                                                                                                                            Puerto local                  
+COM4:                                                                                                                                                            Puerto local                  
+FILE:                                                                                                                                                            Puerto local                  
+LPT1:                                                                                                                                                            Puerto local                  
+LPT2:                                                                                                                                                            Puerto local                  
+LPT3:                                                                                                                                                            Puerto local                  
+nul:                                                                                                                                                             Puerto local                  
+PORTPROMPT:                                                                                                                                                      Puerto local                  
+192.168.0.211                                                                                                                      192.168.0.211      9100       Puerto TCP/IP estándar        
+192.168.0.214                                                                                                                      192.168.0.214      9100       Puerto TCP/IP estándar        
+IP_192.168.0.214                                                                                                                   192.168.0.214      9100       Puerto TCP/IP estándar        
+Desktop\*.pdf                                                                                                                                                    Adobe PDF                     
+Documents\*.pdf                                                                                                                                                  Adobe PDF                     
+LAN_220                                                                                                                                                          TCP/IP Advanced Port Monitor  
+LAN_221                                                                                                                                                          TCP/IP Advanced Port Monitor  
+Microsoft.Office.OneNote_16001.14326.21146.0_x64__8wekyb3d8bbwe_microsoft.onenoteim_S-1-5-21-3514225087-1227056425-1914258744-1001                               App Monitor                   
+Microsoft.Office.OneNote_16001.14326.22594.0_x64__8wekyb3d8bbwe_microsoft.onenoteim_S-1-5-21-3514225087-1227056425-1914258744-1001                               App Monitor                   
+SHRFAX:                                                                                                                                                          Puerto para supervisión de fax
+WSD-b12343f5-ae44-4780-a939-04b334a97b76                                                                                                                         WSD Port                      
+WSD-fa8c9efc-01e8-42b3-a525-88bb962845ff                                                                                                                         WSD Port                      
+
+
+
+=== TRABAJOS EN COLA ===
+OneNote for Windows 10:
+
+Ricoh IM C3000 PCL6 V4 Driver for Universal Print:
+
+OneNote (Desktop):
+
+Microsoft Print to PDF:
+
+Lexmark MS610:
+
+HPDADAB9 (HP Designjet T120):
+
+Fax:
+
+ETIQUETES-PLATA:
+
+ETIQUETES-BLANQUES:
+
+AnyDesk Printer:
+
+Adobe PDF:
+
+=== PYTHON === 
+3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]
+qrcode OK
+Pillow 12.3.0
+pywin32 OK
+pyodbc OK

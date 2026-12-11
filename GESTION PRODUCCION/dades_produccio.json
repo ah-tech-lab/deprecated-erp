@@ -1,0 +1,110 @@
+{
+    "enginyers": [
+        "Xavi Presas",
+        "Xavi Molist",
+        "Miquel Manaut",
+        "Abdu"
+    ],
+    "estructures": [
+        {
+            "estructura": "1500C0000.00",
+            "descripcio": "AHDTL v1.1 SD",
+            "enginyer": "Xavi Presas"
+        },
+        {
+            "estructura": "1401C0000.00",
+            "descripcio": "AH17DB3",
+            "enginyer": "Xavi Molist"
+        },
+        {
+            "estructura": "1401C0042.00",
+            "descripcio": "AH22DB3 v1.1 V CAM HDMIMIP",
+            "enginyer": "Xavi Presas"
+        },
+        {
+            "estructura": "1400C0039.00",
+            "descripcio": "AH22DB3 v1.1 V TS CAM CRUPT IB",
+            "enginyer": "Xavi Presas"
+        }
+    ],
+    "registres_pantalles": [
+        {
+            "hora": "15/09/2026 16:09:20",
+            "tipus": "Entrada",
+            "estructura": "1500C0000.00",
+            "descripcio": "AHDTL v1.1 SD",
+            "enginyer": "Xavi Presas",
+            "quantitat": "12"
+        },
+        {
+            "hora_dia": "15/09/2026 23:29:59",
+            "sn": "456790",
+            "estructura": "1401C0000.00",
+            "descripcio": "AH17DB3",
+            "operari": "Merche",
+            "enginyer": "Xavi Molist",
+            "ctrl_video": ""
+        },
+        {
+            "hora_dia": "17/09/2026 13:57:33",
+            "sn": "23654",
+            "estructura": "1400C0039.00",
+            "descripcio": "AH22DB3 v1.1 V TS CAM CRUPT IB",
+            "operari": "Mari Àngels",
+            "enginyer": "Xavi Presas",
+            "ctrl_video": ""
+        }
+    ],
+    "pautes_produccio": [
+        {
+            "codi": "1400MNT001 DB3_22 MONTAJE PANTALLA",
+            "seccio": "Pantalles",
+            "filtres": [
+                {
+                    "op": null,
+                    "val": "DB3"
+                }
+            ]
+        },
+        {
+            "codi": "1110MNT005 DB3 ENSAMBALAJE PANTALLA",
+            "seccio": "Pantalles",
+            "filtres": [
+                {
+                    "op": null,
+                    "val": "DB3"
+                },
+                {
+                    "op": "Y",
+                    "val": "HDMI"
+                }
+            ]
+        }
+    ],
+    "operaris": [
+        "Mari Àngels",
+        "Merche",
+        "Analia",
+        "Juame",
+        "Karim"
+    ],
+    "idioma": "ESP",
+    "comentaris": [
+        {
+            "hora_dia": "18/09/2026 16:51:00",
+            "text": "hola que tal\ngsggg"
+        },
+        {
+            "hora_dia": "18/09/2026 16:51:41",
+            "text": "Tapa reajustada"
+        },
+        {
+            "hora_dia": "18/09/2026 16:51:52",
+            "text": "Controladora cambiada"
+        },
+        {
+            "hora_dia": "21/09/2026 09:44:53",
+            "text": "He linmado la cámara porque no cabia"
+        }
+    ]
+}
